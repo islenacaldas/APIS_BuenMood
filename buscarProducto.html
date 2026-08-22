@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscar producto</title>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Buscar producto</h1> 
+        <p class="subtitulo">
+            Ingrese el codigo del producto que desea consultar.
+        </p>
+        <form action="consultarProductoid.php" method="post">
+            <div class="campo">
+                <label for="ide">Codigo del producto</label>
+                <input type="number"
+                id="ide"
+                name="ide"
+                placeholder="ejemplo:1"
+                min="1"
+                required
+                >
+            </div>
+            <button type="submit"> Buscar producto</button>
+        </form>
+    </main>
+</body>
+</html>
