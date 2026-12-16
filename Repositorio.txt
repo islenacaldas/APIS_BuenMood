@@ -1,0 +1,9 @@
+SENA | Análisis y Desarrollo de Software | Ficha 3186666
+Islena Yurleny Caldas Hernández
+GA7-220501096-AA5-EV03 | Diseño y desarrollo de servicios web – proyecto
+
+Buen Mood | API REST de productos
+https://github.com/islenacaldas/APIS_BuenMood/tree/entrega-ev03
+
+La entrega corresponde a la rama entrega-ev03. La rama main conserva la versión inicial.
+Consulte README.md para instalar el proyecto con XAMPP y Documentacion.html para revisar los servicios.
