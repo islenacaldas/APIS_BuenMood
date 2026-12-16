@@ -1,0 +1,18 @@
+GET    200   Catálogo   [{"idProducto": 1, "nombre": "Camiseta clásica", "descripcion": "Algodón, talla M", "precio": 55000, "stock": 12}]
+POST   201   Registro   {"idProducto": 2, "nombre": "Pantalón deportivo", "descripcion": "Negro, talla L", "precio": 89000, "stock": 5}
+GET    200   Consulta individual   {"idProducto": 2, "nombre": "Pantalón deportivo", "descripcion": "Negro, talla L", "precio": 89000, "stock": 5}
+PUT    422   Stock negativo   {"error": "El campo stock debe ser entero entre 0 y 2147483647."}
+POST   422   Precio cero   {"error": "El campo precio debe ser entero entre 1 y 2147483647."}
+POST   422   Nombre vacío   {"error": "El campo nombre requiere entre 1 y 100 caracteres."}
+POST   422   Stock decimal   {"error": "El campo stock debe ser entero entre 0 y 2147483647."}
+POST   422   Sin descripción   {"error": "El campo descripcion requiere entre 1 y 200 caracteres."}
+GET    422   ID inválido   {"error": "El campo id debe ser entero entre 1 y 2147483647."}
+POST   400   JSON incompleto   {"error": "JSON mal formado."}
+POST   415   Formato incorrecto   {"error": "Se requiere application/json."}
+DELETE 405   Borrado sin ID   {"error": "Método no permitido para esta ruta."}
+GET    200   Registro intacto   {"idProducto": 2, "nombre": "Pantalón deportivo", "descripcion": "Negro, talla L", "precio": 89000, "stock": 5}
+PUT    200   Agotado   {"idProducto": 2, "nombre": "Pantalón deportivo", "descripcion": "Negro, talla L", "precio": 89000, "stock": 0}
+GET    200   Verificar cambio   {"idProducto": 2, "nombre": "Pantalón deportivo", "descripcion": "Negro, talla L", "precio": 89000, "stock": 0}
+DELETE 200   Eliminar   {"eliminado": 2}
+GET    404   Confirmar baja   {"error": "Producto no encontrado."}
+17 pruebas superadas.

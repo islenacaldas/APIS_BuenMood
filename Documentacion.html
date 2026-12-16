@@ -1,0 +1,40 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buen Mood | Servicios web del catálogo</title>
+<style>
+body{font:16px/1.55 system-ui;color:#203432;max-width:900px;margin:4% auto;padding:0 5%}
+header{border-top:7px solid #177065;padding-top:20px}small,b,h2{color:#12685d}h1{font: bold 42px/1.12 Georgia;margin:14px 0}h2{margin-top:1.4em;font-size:21px}table{border-collapse:collapse;width:100%;font-size:95%}td,th{padding:10px;text-align:left;border-bottom:1px solid #bdd3cf;vertical-align:top}th,pre{background:#eaf4f1}pre{padding:14px;white-space:pre-wrap}code{overflow-wrap:anywhere}footer{margin-top:28px;border-top:1px solid;padding-top:10px}@media print{body{font-size:11pt;margin:0;padding:0}h1{font-size:26pt}section{break-before:page}tr{break-inside:avoid}}
+</style>
+<header><small>SENA &nbsp; / &nbsp; ANÁLISIS Y DESARROLLO DE SOFTWARE &nbsp; / &nbsp; FICHA 3186666</small>
+<h1>Buen Mood · API de productos</h1>
+<b>Diseño y desarrollo de servicios web – proyecto</b><br>Islena Yurleny Caldas Hernández · GA7-220501096-AA5-EV03</header>
+<h2>¿Qué necesita la tienda?</h2>
+<p>El administrador registra prendas y ajusta el inventario. El catálogo consulta los mismos datos para mostrar el precio y las existencias. Si se vende la última unidad, se actualiza el stock a cero. La prenda sigue disponible para consulta y puede volver a surtirse sin cambiar de identificador.</p>
+<p>El cliente envía una petición HTTP a PHP. El servicio valida los campos, usa consultas preparadas con PDO sobre la tabla <code>producto</code> y responde en JSON. Las modificaciones se confirman mediante transacciones.</p>
+<h2>Contrato de los cinco servicios</h2>
+<p>Dirección local de referencia &nbsp; <code>http://localhost/BuenMood/</code></p>
+<table><tr><th>Método y ruta</th><th>Entrada y finalidad</th><th>Respuesta correcta</th></tr>
+<tr><td><b>GET</b> productos.php</td><td>Listar el catálogo sin enviar cuerpo.</td><td>200 · Lista ordenada por ID o <code>[]</code>.</td></tr>
+<tr><td><b>GET</b> productos.php?id=2</td><td>Buscar una prenda por su identificador.</td><td>200 · Objeto con los cinco campos.</td></tr>
+<tr><td><b>POST</b> productos.php</td><td>Registrar los cuatro campos del ejemplo. La base asigna el ID.</td><td>201 · Producto creado y cabecera Location.</td></tr>
+<tr><td><b>PUT</b> productos.php?id=2</td><td>Reemplazar los cuatro datos de la prenda indicada.</td><td>200 · Producto actualizado con el mismo ID.</td></tr>
+<tr><td><b>DELETE</b> productos.php?id=2</td><td>Retirar el registro indicado, sin cuerpo. Operación permanente.</td><td>200 · <code>{"eliminado":2}</code></td></tr></table>
+<section><h2>Ejemplo de registro y cambio de inventario</h2>
+<p>En Postman se selecciona Body → raw → JSON. Tanto POST como PUT requieren <code>Content-Type: application/json</code>. Este fue el cuerpo del registro de prueba.</p>
+<pre>{
+  "nombre": "Pantalón deportivo",
+  "descripcion": "Negro, talla L",
+  "precio": 89000,
+  "stock": 5
+}</pre>
+<p>El servidor asignó el ID 2. En otra instalación se usa el ID devuelto por POST. Para marcar la prenda como agotada se envía el mismo cuerpo con <code>"stock": 0</code> mediante PUT. La consulta posterior devolvió el cambio.</p>
+<pre>{"idProducto":2,"nombre":"Pantalón deportivo",
+ "descripcion":"Negro, talla L","precio":89000,"stock":0}</pre>
+<h2>Validación y manejo de errores</h2>
+<p>Nombre y descripción son textos obligatorios de hasta 100 y 200 caracteres. El precio se expresa en pesos colombianos enteros positivos. El stock admite enteros desde cero. El identificador debe ser positivo. El límite de cada entero es 2 147 483 647.</p>
+<table><tr><th>Estado HTTP</th><th>Qué debe revisar el cliente</th></tr>
+<tr><td>400 / 415</td><td>Corregir la sintaxis del JSON o el tipo de contenido, respectivamente.</td></tr>
+<tr><td>404 / 405</td><td>Comprobar si el ID existe o si la ruta admite ese método.</td></tr>
+<tr><td>422</td><td>Corregir los valores, los campos faltantes o los campos adicionales. Por ejemplo, un stock de −1 devuelve <code>{"error":"El campo stock debe ser entero entre 0 y 2147483647."}</code></td></tr>
+<tr><td>409 / 500</td><td>Revisar las restricciones de integridad o la conexión a la base de datos.</td></tr></table>
+<p><b>Resultado de la verificación.</b> Las 17 pruebas HTTP finalizaron correctamente. El intento de guardar −1 dejó cinco unidades en el inventario. Después del borrado, la consulta por ID devolvió 404. El detalle está en resultados.txt.</p>
+<footer>Proyecto Buen Mood · <a href="https://github.com/islenacaldas/APIS_BuenMood">Repositorio de origen</a> · Rama local entrega-ev03</footer></section></html>

@@ -1,0 +1,242 @@
+{
+  "info": {
+    "name": "Buen Mood · Productos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost/BuenMood"
+    }
+  ],
+  "item": [
+    {
+      "name": "Listar",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/productos.php"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Registrar",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/productos.php",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Pantalón deportivo\",\n  \"descripcion\": \"Negro, talla L\",\n  \"precio\": 89000,\n  \"stock\": 5\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(201));",
+              "pm.collectionVariables.unset(\"idPrueba\");",
+              "if(pm.response.code===201) pm.collectionVariables.set(\"idPrueba\",pm.response.json().idProducto);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Consultar",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/productos.php?id={{idPrueba}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "productos.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{idPrueba}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rechazar stock negativo",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base}}/productos.php?id={{idPrueba}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "productos.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{idPrueba}}"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Pantalón deportivo\",\n  \"descripcion\": \"Negro, talla L\",\n  \"precio\": 89000,\n  \"stock\": -1\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Actualizar",
+      "request": {
+        "method": "PUT",
+        "url": {
+          "raw": "{{base}}/productos.php?id={{idPrueba}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "productos.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{idPrueba}}"
+            }
+          ]
+        },
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Pantalón deportivo\",\n  \"descripcion\": \"Negro, talla L\",\n  \"precio\": 89000,\n  \"stock\": 0\n}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Eliminar",
+      "request": {
+        "method": "DELETE",
+        "url": {
+          "raw": "{{base}}/productos.php?id={{idPrueba}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "productos.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{idPrueba}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Verificar baja",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base}}/productos.php?id={{idPrueba}}",
+          "host": [
+            "{{base}}"
+          ],
+          "path": [
+            "productos.php"
+          ],
+          "query": [
+            {
+              "key": "id",
+              "value": "{{idPrueba}}"
+            }
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test(\"Estado HTTP\", () => pm.response.to.have.status(404));"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
